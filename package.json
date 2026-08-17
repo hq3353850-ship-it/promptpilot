@@ -1,0 +1,15 @@
+{
+  "name": "promptforge-ai-prompt-enhancer",
+  "version": "1.0.0",
+  "description": "AI-powered prompt enhancer built with Node.js, Express and OpenAI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "openai": "^5.0.0"
+  }
+}

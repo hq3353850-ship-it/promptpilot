@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="PromptForge AI Prompt Enhancer">
+
+    <title>PromptForge — AI Prompt Enhancer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+
+            <div>
+                <strong>PromptForge</strong>
+                <span>AI Prompt Enhancer</span>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            AI Online
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="badge">
+                ✨ AI-POWERED PROMPT ENGINEERING
+            </div>
+
+            <h1>
+                Turn simple ideas into
+                <span>powerful prompts.</span>
+            </h1>
+
+            <p class="hero-description">
+                Transform basic instructions into clear, detailed and
+                AI-optimized prompts in seconds.
+            </p>
+
+        </section>
+
+
+        <!-- MAIN APP -->
+
+        <section class="workspace">
+
+            <!-- LEFT -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Your Prompt</h2>
+
+                        <p>
+                            Start with a simple idea.
+                        </p>
+                    </div>
+
+                    <span class="step">
+                        01
+                    </span>
+
+                </div>
+
+
+                <label for="prompt">
+                    Enter your prompt
+                </label>
+
+                <textarea
+                    id="prompt"
+                    placeholder="Example: Make a website for my gym..."
+                ></textarea>
+
+
+                <div class="options">
+
+                    <div class="option">
+
+                        <label for="taskType">
+                            Task Type
+                        </label>
+
+                        <select id="taskType">
+
+                            <option>General</option>
+                            <option>Writing</option>
+                            <option>Coding</option>
+                            <option>Marketing</option>
+                            <option>Research</option>
+                            <option>Education</option>
+                            <option>Business</option>
+                            <option>Image Generation</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="option">
+
+                        <label for="tone">
+                            Tone
+                        </label>
+
+                        <select id="tone">
+
+                            <option>Professional</option>
+                            <option>Friendly</option>
+                            <option>Creative</option>
+                            <option>Technical</option>
+                            <option>Concise</option>
+                            <option>Persuasive</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <label for="audience">
+                    Target Audience
+                </label>
+
+                <input
+                    id="audience"
+                    type="text"
+                    placeholder="Example: Beginner developers"
+                >
+
+
+                <button
+                    id="enhanceButton"
+                    class="enhance-button"
+                >
+
+                    <span>✦</span>
+
+                    Enhance Prompt
+
+                    <span>→</span>
+
+                </button>
+
+
+                <div class="examples">
+
+                    <span>Try:</span>
+
+                    <button data-example="Create a portfolio website for a software developer">
+                        Portfolio
+                    </button>
+
+                    <button data-example="Write a marketing post for a new gym">
+                        Marketing
+                    </button>
+
+                    <button data-example="Build a Python program that manages student records">
+                        Coding
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="card result-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Enhanced Prompt</h2>
+
+                        <p>
+                            Your optimized prompt will appear here.
+                        </p>
+                    </div>
+
+                    <span class="step">
+                        02
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="emptyState"
+                    class="empty-state"
+                >
+
+                    <div class="empty-icon">
+                        ✦
+                    </div>
+
+                    <h3>
+                        Ready to enhance
+                    </h3>
+
+                    <p>
+                        Enter a prompt and let AI transform your idea.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="loading"
+                    class="loading hidden"
+                >
+
+                    <div class="spinner"></div>
+
+                    <p>
+                        Engineering your prompt...
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="result"
+                    class="result hidden"
+                >
+
+                    <div class="result-top">
+
+                        <div>
+                            <span class="result-label">
+                                OPTIMIZED PROMPT
+                            </span>
+                        </div>
+
+                        <button
+                            id="copyButton"
+                            class="copy-button"
+                        >
+                            Copy
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="enhancedPrompt"
+                        class="enhanced-prompt"
+                    ></div>
+
+
+                    <div class="score-box">
+
+                        <div>
+
+                            <span>
+                                Original Prompt Score
+                            </span>
+
+                            <strong id="score">
+                                0
+                            </strong>
+
+                            <small>
+                                / 100
+                            </small>
+
+                        </div>
+
+                        <div class="score-bar">
+
+                            <span id="scoreBar"></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        id="regenerateButton"
+                        class="secondary-button"
+                    >
+                        ↻ Regenerate
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="features">
+
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+
+                <h3>Clear Intent</h3>
+
+                <p>
+                    Turns vague instructions into precise goals.
+                </p>
+            </div>
+
+
+            <div class="feature">
+                <div class="feature-icon">🧠</div>
+
+                <h3>Better Context</h3>
+
+                <p>
+                    Adds useful context and relevant constraints.
+                </p>
+            </div>
+
+
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+
+                <h3>Better Results</h3>
+
+                <p>
+                    Creates prompts designed for more useful AI output.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            PromptForge © 2026
+        </p>
+
+        <span>
+            Built with Node.js + Express + OpenAI
+        </span>
+
+    </footer>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
