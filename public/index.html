@@ -8,9 +8,9 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="PromptForge AI Prompt Enhancer">
+          content="PromptPilot">
 
-    <title>PromptForge — AI Prompt Enhancer</title>
+    <title>PromptPilot</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -23,8 +23,8 @@
             <div class="logo-icon">✦</div>
 
             <div>
-                <strong>PromptForge</strong>
-                <span>AI Prompt Enhancer</span>
+                <strong>PromptPilot</strong>
+                <span>PromptPilot</span>
             </div>
         </div>
 
@@ -96,6 +96,41 @@
 
                 <div class="options">
 
+                    <!-- AI PLATFORM ADDED -->
+
+                    <div class="option">
+
+                        <label for="platform">
+                            AI Platform
+                        </label>
+
+                        <select id="platform">
+
+                            <option value="ChatGPT">
+                                ChatGPT
+                            </option>
+
+                            <option value="Claude">
+                                Claude
+                            </option>
+
+                            <option value="Gemini">
+                                Gemini
+                            </option>
+
+                            <option value="Sora">
+                                Sora
+                            </option>
+
+                            <option value="Seedance">
+                                Seedance
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
                     <div class="option">
 
                         <label for="taskType">
@@ -117,6 +152,12 @@
 
                     </div>
 
+                </div>
+
+
+                <!-- TONE -->
+
+                <div class="options">
 
                     <div class="option">
 
@@ -137,18 +178,22 @@
 
                     </div>
 
+
+                    <div class="option">
+
+                        <label for="audience">
+                            Target Audience
+                        </label>
+
+                        <input
+                            id="audience"
+                            type="text"
+                            placeholder="Example: Beginner developers"
+                        >
+
+                    </div>
+
                 </div>
-
-
-                <label for="audience">
-                    Target Audience
-                </label>
-
-                <input
-                    id="audience"
-                    type="text"
-                    placeholder="Example: Beginner developers"
-                >
 
 
                 <button
@@ -254,12 +299,27 @@
                             </span>
                         </div>
 
-                        <button
-                            id="copyButton"
-                            class="copy-button"
-                        >
-                            Copy
-                        </button>
+
+                        <!-- COPY + RESET -->
+
+                        <div class="result-actions">
+
+                            <button
+                                id="copyButton"
+                                class="copy-button"
+                            >
+                                Copy
+                            </button>
+
+
+                            <button
+                                id="resetButton"
+                                class="reset-button"
+                            >
+                                ↻ Reset
+                            </button>
+
+                        </div>
 
                     </div>
 
@@ -355,7 +415,7 @@
     <footer>
 
         <p>
-            PromptForge © 2026
+            PromptPilot © 2026
         </p>
 
         <span>

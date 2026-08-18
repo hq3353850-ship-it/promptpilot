@@ -1,10 +1,17 @@
-const promptInput = document.getElementById("prompt");
+const promptInput =
+    document.getElementById("prompt");
 
-const taskType = document.getElementById("taskType");
+const platform =
+    document.getElementById("platform");
 
-const tone = document.getElementById("tone");
+const taskType =
+    document.getElementById("taskType");
 
-const audience = document.getElementById("audience");
+const tone =
+    document.getElementById("tone");
+
+const audience =
+    document.getElementById("audience");
 
 const enhanceButton =
     document.getElementById("enhanceButton");
@@ -33,18 +40,30 @@ const copyButton =
 const regenerateButton =
     document.getElementById("regenerateButton");
 
+const resetButton =
+    document.getElementById("resetButton");
+
 
 let lastPrompt = "";
 
 
-/* ENHANCE */
+/*
+|--------------------------------------------------------------------------
+| ENHANCE BUTTON
+|--------------------------------------------------------------------------
+*/
 
-enhanceButton.addEventListener("click", enhancePrompt);
+enhanceButton.addEventListener(
+    "click",
+    enhancePrompt
+);
 
 
 async function enhancePrompt() {
 
-    const prompt = promptInput.value.trim();
+    const prompt =
+        promptInput.value.trim();
+
 
     if (!prompt) {
 
@@ -64,31 +83,40 @@ async function enhancePrompt() {
 
     try {
 
-        const response = await fetch("/api/enhance", {
+        const response =
+            await fetch("/api/enhance", {
 
-            method: "POST",
+                method: "POST",
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+                headers: {
 
-            body: JSON.stringify({
+                    "Content-Type":
+                        "application/json"
 
-                prompt,
+                },
 
-                taskType:
-                    taskType.value,
+                body: JSON.stringify({
 
-                tone:
-                    tone.value,
+                    prompt: prompt,
 
-                audience:
-                    audience.value.trim() ||
-                    "General audience"
+                    platform:
+                        platform
+                            ? platform.value
+                            : "ChatGPT",
 
-            })
+                    taskType:
+                        taskType.value,
 
-        });
+                    tone:
+                        tone.value,
+
+                    audience:
+                        audience.value.trim() ||
+                        "General audience"
+
+                })
+
+            });
 
 
         const data =
@@ -121,34 +149,58 @@ async function enhancePrompt() {
 }
 
 
-/* LOADING */
+/*
+|--------------------------------------------------------------------------
+| LOADING
+|--------------------------------------------------------------------------
+*/
 
 function showLoading() {
 
-    emptyState.classList.add("hidden");
+    emptyState.classList.add(
+        "hidden"
+    );
 
-    result.classList.add("hidden");
+    result.classList.add(
+        "hidden"
+    );
 
-    loading.classList.remove("hidden");
+    loading.classList.remove(
+        "hidden"
+    );
+
 
     enhanceButton.disabled = true;
+
 
     enhanceButton.innerHTML =
         "<span>✦</span> Enhancing...";
 }
 
 
-/* EMPTY */
+/*
+|--------------------------------------------------------------------------
+| EMPTY STATE
+|--------------------------------------------------------------------------
+*/
 
 function showEmpty() {
 
-    emptyState.classList.remove("hidden");
+    emptyState.classList.remove(
+        "hidden"
+    );
 
-    loading.classList.add("hidden");
+    loading.classList.add(
+        "hidden"
+    );
 
-    result.classList.add("hidden");
+    result.classList.add(
+        "hidden"
+    );
+
 
     enhanceButton.disabled = false;
+
 
     enhanceButton.innerHTML =
         "<span>✦</span> Enhance Prompt <span>→</span>";
@@ -156,17 +208,29 @@ function showEmpty() {
 }
 
 
-/* RESULT */
+/*
+|--------------------------------------------------------------------------
+| SHOW RESULT
+|--------------------------------------------------------------------------
+*/
 
 function showResult(data) {
 
-    emptyState.classList.add("hidden");
+    emptyState.classList.add(
+        "hidden"
+    );
 
-    loading.classList.add("hidden");
+    loading.classList.add(
+        "hidden"
+    );
 
-    result.classList.remove("hidden");
+    result.classList.remove(
+        "hidden"
+    );
+
 
     enhanceButton.disabled = false;
+
 
     enhanceButton.innerHTML =
         "<span>✦</span> Enhance Prompt <span>→</span>";
@@ -176,17 +240,148 @@ function showResult(data) {
         data.enhancedPrompt;
 
 
+    /*
+    |--------------------------------------------------------------------------
+    | SCORE
+    |--------------------------------------------------------------------------
+    */
+
+    const calculatedScore =
+        data.score !== undefined
+            ? data.score
+            : calculateScore(
+                lastPrompt,
+                data.enhancedPrompt
+            );
+
+
     score.textContent =
-        data.score;
+        calculatedScore;
 
 
     scoreBar.style.width =
-        `${data.score}%`;
+        `${calculatedScore}%`;
 
 }
 
 
-/* COPY */
+/*
+|--------------------------------------------------------------------------
+| CALCULATE PROMPT SCORE
+|--------------------------------------------------------------------------
+|
+| If your backend does not provide a score,
+| this calculates a simple frontend score.
+|
+*/
+
+function calculateScore(
+    original,
+    enhanced
+) {
+
+    if (!original || !enhanced) {
+
+        return 0;
+
+    }
+
+
+    let points = 40;
+
+
+    /*
+    | Length improvement
+    */
+
+    if (enhanced.length >
+        original.length * 1.5) {
+
+        points += 15;
+
+    }
+
+
+    /*
+    | Context
+    */
+
+    if (
+        /context|background|objective|goal/i
+            .test(enhanced)
+    ) {
+
+        points += 10;
+
+    }
+
+
+    /*
+    | Requirements
+    */
+
+    if (
+        /requirements|specific|include|must/i
+            .test(enhanced)
+    ) {
+
+        points += 10;
+
+    }
+
+
+    /*
+    | Output format
+    */
+
+    if (
+        /format|structure|output/i
+            .test(enhanced)
+    ) {
+
+        points += 10;
+
+    }
+
+
+    /*
+    | Constraints
+    */
+
+    if (
+        /constraint|avoid|limit|ensure/i
+            .test(enhanced)
+    ) {
+
+        points += 10;
+
+    }
+
+
+    /*
+    | Detail
+    */
+
+    if (enhanced.length > 500) {
+
+        points += 5;
+
+    }
+
+
+    return Math.min(
+        points,
+        100
+    );
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| COPY BUTTON
+|--------------------------------------------------------------------------
+*/
 
 copyButton.addEventListener(
     "click",
@@ -195,12 +390,19 @@ copyButton.addEventListener(
         const text =
             enhancedPrompt.textContent;
 
-        if (!text) return;
+
+        if (!text) {
+
+            return;
+
+        }
 
 
         try {
 
-            await navigator.clipboard.writeText(text);
+            await navigator.clipboard
+                .writeText(text);
+
 
             copyButton.textContent =
                 "Copied ✓";
@@ -226,13 +428,22 @@ copyButton.addEventListener(
 );
 
 
-/* REGENERATE */
+/*
+|--------------------------------------------------------------------------
+| REGENERATE
+|--------------------------------------------------------------------------
+*/
 
 regenerateButton.addEventListener(
     "click",
     () => {
 
-        if (!lastPrompt) return;
+        if (!lastPrompt) {
+
+            return;
+
+        }
+
 
         enhancePrompt();
 
@@ -240,10 +451,115 @@ regenerateButton.addEventListener(
 );
 
 
-/* EXAMPLE PROMPTS */
+/*
+|--------------------------------------------------------------------------
+| RESET
+|--------------------------------------------------------------------------
+*/
+
+if (resetButton) {
+
+    resetButton.addEventListener(
+        "click",
+        resetEverything
+    );
+
+}
+
+
+function resetEverything() {
+
+    /*
+    | Clear prompt
+    */
+
+    promptInput.value = "";
+
+
+    /*
+    | Clear audience
+    */
+
+    audience.value = "";
+
+
+    /*
+    | Reset dropdowns
+    */
+
+    if (platform) {
+
+        platform.value =
+            "ChatGPT";
+
+    }
+
+
+    taskType.value =
+        "General";
+
+
+    tone.value =
+        "Professional";
+
+
+    /*
+    | Clear result
+    */
+
+    enhancedPrompt.textContent =
+        "";
+
+
+    score.textContent =
+        "0";
+
+
+    scoreBar.style.width =
+        "0%";
+
+
+    /*
+    | Clear previous prompt
+    */
+
+    lastPrompt = "";
+
+
+    /*
+    | Reset copy button
+    */
+
+    copyButton.textContent =
+        "Copy";
+
+
+    /*
+    | Show empty state
+    */
+
+    showEmpty();
+
+
+    /*
+    | Focus prompt box
+    */
+
+    promptInput.focus();
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| EXAMPLE PROMPTS
+|--------------------------------------------------------------------------
+*/
 
 document
-    .querySelectorAll(".examples button")
+    .querySelectorAll(
+        ".examples button"
+    )
     .forEach(button => {
 
         button.addEventListener(
@@ -253,6 +569,7 @@ document
                 promptInput.value =
                     button.dataset.example;
 
+
                 promptInput.focus();
 
             }
@@ -261,7 +578,14 @@ document
     });
 
 
-/* KEYBOARD SHORTCUT */
+/*
+|--------------------------------------------------------------------------
+| KEYBOARD SHORTCUT
+|--------------------------------------------------------------------------
+|
+| Ctrl + Enter = Enhance
+|
+*/
 
 promptInput.addEventListener(
     "keydown",
@@ -271,6 +595,8 @@ promptInput.addEventListener(
             event.ctrlKey &&
             event.key === "Enter"
         ) {
+
+            event.preventDefault();
 
             enhancePrompt();
 
